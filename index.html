@@ -85,7 +85,7 @@
               </button>
             </div>
 
-            <!-- Maç Kaynağı Modu: Tarihli / Lig Fikstürü -->
+            <!-- Maç Kaynağı Modu: Tarih / Lig Fikstürü -->
             <div id="sourceModeControls" class="bg-slate-950 p-1 rounded-xl border border-white/10 flex text-xs font-bold">
               <button id="modeDateBtn" onclick="setMatchSourceMode('date')"
                 class="px-2.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold transition">Tarih</button>
@@ -179,7 +179,7 @@
     const DB_URL = "https://ortak-oyuncu-f46db-default-rtdb.europe-west1.firebasedatabase.app";
     const DAY_CACHE_TTL_MS = 30 * 60 * 1000;
     const LEAGUE_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-    const CURRENT_SEASON = 2026;
+    const SEASONS_TO_TRY = [2026, 2025];
 
     const LEAGUES = [
       { id: "ALL", name: "Tümü (8 Lig)", flag: "🌍" },
@@ -193,9 +193,9 @@
       { id: "94", name: "Primeira Liga", flag: "🇵🇹" }
     ];
 
-    let selectedLeague = "203"; // Lig fikstürü modunda tek lig seçimiyle 1 istekte tüm takımlar gelir
+    let selectedLeague = "ALL";
     let subPanel = "fixtures";
-    let matchSourceMode = "league"; // 'league' | 'date'
+    let matchSourceMode = "date"; // 'date' | 'league'
     let selectedDateStr = getIstanbulTodayStr();
     let daySpan = 3;
     let rangeMatches = [];
@@ -222,7 +222,6 @@
       if (mode === "date") {
         dBtn.className = "px-2.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold transition";
         lBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-        if (selectedLeague === "ALL") selectedLeague = "203";
         dateControls.classList.remove("hidden");
         spanControls.classList.remove("hidden");
         buildLeaguePills();
@@ -458,7 +457,7 @@
       const lg = LEAGUES.find(l => l.id === selectedLeague) || LEAGUES[1];
       const loadingBox = document.getElementById("loadingBox");
       const cacheInfo = document.getElementById("cacheInfoText");
-      const cacheKey = `futbol_arena_cache/apif_league_${lg.id}_${CURRENT_SEASON}`;
+      const cacheKey = `futbol_arena_cache/apif_league_v2_${lg.id}`;
 
       loadingBox.classList.remove("hidden");
       document.getElementById("fixturesContainer").innerHTML = "";
@@ -468,7 +467,7 @@
         if (cached && Array.isArray(cached.matches) && cached.matches.length > 0 && (Date.now() - (cached.updatedAt || 0) < LEAGUE_CACHE_TTL_MS)) {
           leagueFixturePool = cached.matches;
           const minsAgo = Math.max(0, Math.round((Date.now() - cached.updatedAt) / 60000));
-          cacheInfo.textContent = `${lg.flag} ${lg.name} sezon fikstürü önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • ${leagueFixturePool.length} maç`;
+          cacheInfo.textContent = `${lg.flag} ${lg.name} (${cached.season || "Sezon"}) önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • ${leagueFixturePool.length} maç`;
           loadingBox.classList.add("hidden");
           renderCurrentPanel();
           return;
@@ -476,17 +475,31 @@
       }
 
       try {
-        const data = await apiFootballGet(`fixtures?league=${lg.id}&season=${CURRENT_SEASON}`);
-        leagueFixturePool = mapFixtureItems(data.response, lg).sort((a, b) => a.ts - b.ts);
-        if (leagueFixturePool.length > 0) {
+        let resolvedMatches = [];
+        let usedSeason = SEASONS_TO_TRY[0];
+
+        for (const s of SEASONS_TO_TRY) {
+          const data = await apiFootballGet(`fixtures?league=${lg.id}&season=${s}`);
+          const mapped = mapFixtureItems(data.response, lg).sort((a, b) => a.ts - b.ts);
+          if (mapped.length > 0) {
+            resolvedMatches = mapped;
+            usedSeason = s;
+            break;
+          }
+        }
+
+        if (resolvedMatches.length > 0) {
+          leagueFixturePool = resolvedMatches;
           await fbPut(cacheKey, {
             updatedAt: Date.now(),
             leagueId: lg.id,
-            season: CURRENT_SEASON,
+            season: usedSeason,
             matches: leagueFixturePool
           });
+          cacheInfo.textContent = `${lg.flag} ${lg.name} (${usedSeason}) güncellendi • ${leagueFixturePool.length} maç`;
+        } else {
+          cacheInfo.textContent = `${lg.flag} ${lg.name} için sezon verisi boş döndü; Tarih modunu veya Yenile butonunu deneyebilirsin.`;
         }
-        cacheInfo.textContent = `${lg.flag} ${lg.name} sezon fikstürü güncellendi • ${leagueFixturePool.length} maç`;
       } catch (err) {
         cacheInfo.textContent = `Lig fikstürü alınamadı (${err.message}).`;
       }
@@ -563,7 +576,7 @@
     async function loadStandings(forceFresh = false) {
       const loadingBox = document.getElementById("loadingBox");
       const cacheInfo = document.getElementById("cacheInfoText");
-      const cacheKey = `futbol_arena_cache/apif_standings_v2_${CURRENT_SEASON}`;
+      const cacheKey = `futbol_arena_cache/apif_standings_v3`;
 
       loadingBox.classList.remove("hidden");
       document.getElementById("standingsContainer").innerHTML = "";
@@ -573,7 +586,7 @@
         if (cached && cached.tables && Object.keys(cached.tables).length > 0 && (Date.now() - (cached.updatedAt || 0) < LEAGUE_CACHE_TTL_MS)) {
           standingsByLeague = cached.tables;
           const minsAgo = Math.max(0, Math.round((Date.now() - cached.updatedAt) / 60000));
-          cacheInfo.textContent = `Puan tabloları önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • Sezon ${CURRENT_SEASON}`;
+          cacheInfo.textContent = `Puan tabloları (${cached.season || "Sezon"}) önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"})`;
           loadingBox.classList.add("hidden");
           renderStandings();
           return;
@@ -584,36 +597,51 @@
         const targetLeagues = LEAGUES.filter(l => l.id !== "ALL");
         const nextTables = {};
         let nonEmptyCount = 0;
+        let usedSeason = SEASONS_TO_TRY[0];
 
-        for (const lg of targetLeagues) {
-          const data = await apiFootballGet(`standings?league=${lg.id}&season=${CURRENT_SEASON}`);
-          const rawStandings = data.response?.[0]?.league?.standings?.[0] || [];
-          const mapped = rawStandings.map((r, idx) => ({
-            rank: Number(r.rank || idx + 1),
-            team: r.team?.name || "Takım",
-            badge: r.team?.logo || "",
-            played: Number(r.all?.played || 0),
-            win: Number(r.all?.win || 0),
-            draw: Number(r.all?.draw || 0),
-            loss: Number(r.all?.lose || 0),
-            goalsFor: Number(r.all?.goals?.for || 0),
-            goalsAgainst: Number(r.all?.goals?.against || 0),
-            goalDiff: Number(r.goalsDiff ?? 0),
-            points: Number(r.points || 0)
-          }));
-          if (mapped.length > 0) nonEmptyCount++;
-          nextTables[lg.id] = mapped;
+        for (const s of SEASONS_TO_TRY) {
+          let tempTables = {};
+          let tempCount = 0;
+
+          for (const lg of targetLeagues) {
+            const data = await apiFootballGet(`standings?league=${lg.id}&season=${s}`);
+            const rawStandings = data.response?.[0]?.league?.standings?.[0] || [];
+            const mapped = rawStandings.map((r, idx) => ({
+              rank: Number(r.rank || idx + 1),
+              team: r.team?.name || "Takım",
+              badge: r.team?.logo || "",
+              played: Number(r.all?.played || 0),
+              win: Number(r.all?.win || 0),
+              draw: Number(r.all?.draw || 0),
+              loss: Number(r.all?.lose || 0),
+              goalsFor: Number(r.all?.goals?.for || 0),
+              goalsAgainst: Number(r.all?.goals?.against || 0),
+              goalDiff: Number(r.goalsDiff ?? 0),
+              points: Number(r.points || 0)
+            }));
+            if (mapped.length > 0) tempCount++;
+            tempTables[lg.id] = mapped;
+          }
+
+          if (tempCount > 0) {
+            nextTables = tempTables;
+            nonEmptyCount = tempCount;
+            usedSeason = s;
+            break;
+          }
         }
 
-        standingsByLeague = nextTables;
         if (nonEmptyCount > 0) {
+          standingsByLeague = nextTables;
           await fbPut(cacheKey, {
             updatedAt: Date.now(),
-            season: CURRENT_SEASON,
+            season: usedSeason,
             tables: standingsByLeague
           });
+          cacheInfo.textContent = `Puan tabloları (${usedSeason}) güncellendi • ${nonEmptyCount}/${targetLeagues.length} lig tablosu dolu`;
+        } else {
+          cacheInfo.textContent = `Puan tablosu verisi şu an boş döndü.`;
         }
-        cacheInfo.textContent = `Puan tabloları işlendi (${nonEmptyCount}/${targetLeagues.length} lig tablosu dolu) • Sezon ${CURRENT_SEASON}`;
       } catch (err) {
         cacheInfo.textContent = `Puan tablosu alınamadı (${err.message}).`;
       }
@@ -667,7 +695,7 @@
         container.innerHTML = `
           <div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm space-y-2">
             <div>Seçili filtre veya arama kriterine uygun maç bulunamadı.</div>
-            <div class="text-xs text-slate-500">Arama kutusunu temizleyebilir veya <strong>Lig Fikstürü</strong> / <strong>Tarih</strong> modları arasında geçiş yapabilirsin.</div>
+            <div class="text-xs text-slate-500">Arama kutusunu temizleyebilir veya <strong>Tarih</strong> / <strong>Lig Fikstürü</strong> modları arasında geçiş yapabilirsin.</div>
           </div>
         `;
         return;
@@ -793,7 +821,7 @@
           <div class="bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden shadow-xl">
             <div class="px-5 py-3.5 bg-slate-950/70 border-b border-white/10 flex items-center justify-between">
               <h3 class="sport-font text-base md:text-lg font-bold text-white">${lg.flag} ${lg.name} Puan Durumu</h3>
-              <span class="text-[11px] text-slate-400 font-semibold">Sezon ${CURRENT_SEASON}</span>
+              <span class="text-[11px] text-slate-400 font-semibold">Puan Tablosu</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
@@ -847,10 +875,8 @@
     }
 
     document.getElementById("fixtureDateInput").value = selectedDateStr;
-    document.getElementById("dateControls").classList.add("hidden");
-    document.getElementById("spanControls").classList.add("hidden");
     buildLeaguePills();
-    loadLeagueSeasonFixtures(false);
+    loadRangeFixtures(false);
   </script>
 </body>
 </html>
