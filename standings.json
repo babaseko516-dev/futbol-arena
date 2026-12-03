@@ -1,13 +1,25 @@
 {
-  "season": "2026-2027",
+  "season": "2026-2027 (13. Hafta Sonu)",
   "tables": {
     "203": [
-      { "rank": 1, "team": "Galatasaray", "played": 13, "win": 11, "draw": 2, "loss": 0, "goalsFor": 34, "goalsAgainst": 11, "goalDiff": 23, "points": 35 },
-      { "rank": 2, "team": "Fenerbahçe", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 31, "goalsAgainst": 12, "goalDiff": 19, "points": 32 },
-      { "rank": 3, "team": "Beşiktaş", "played": 13, "win": 8, "draw": 3, "loss": 2, "goalsFor": 24, "goalsAgainst": 13, "goalDiff": 11, "points": 27 },
-      { "rank": 4, "team": "Samsunspor", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 22, "goalsAgainst": 14, "goalDiff": 8, "points": 26 },
-      { "rank": 5, "team": "Trabzonspor", "played": 13, "win": 6, "draw": 4, "loss": 3, "goalsFor": 19, "goalsAgainst": 15, "goalDiff": 4, "points": 22 },
-      { "rank": 6, "team": "Başakşehir", "played": 13, "win": 6, "draw": 3, "loss": 4, "goalsFor": 20, "goalsAgainst": 17, "goalDiff": 3, "points": 21 }
+      { "rank": 1, "team": "Galatasaray", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 30, "goalsAgainst": 17, "goalDiff": 13, "points": 32 },
+      { "rank": 2, "team": "Trabzonspor", "played": 13, "win": 10, "draw": 1, "loss": 2, "goalsFor": 28, "goalsAgainst": 8, "goalDiff": 20, "points": 31 },
+      { "rank": 3, "team": "Beşiktaş", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 28, "goalsAgainst": 15, "goalDiff": 13, "points": 26 },
+      { "rank": 4, "team": "Amed Sportif Faaliyetler", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 30, "goalsAgainst": 18, "goalDiff": 12, "points": 26 },
+      { "rank": 5, "team": "Fenerbahçe", "played": 13, "win": 7, "draw": 2, "loss": 4, "goalsFor": 34, "goalsAgainst": 12, "goalDiff": 22, "points": 23 },
+      { "rank": 6, "team": "İstanbul Başakşehir FK", "played": 13, "win": 7, "draw": 2, "loss": 4, "goalsFor": 28, "goalsAgainst": 20, "goalDiff": 8, "points": 23 },
+      { "rank": 7, "team": "Kasımpaşa SK", "played": 13, "win": 6, "draw": 5, "loss": 2, "goalsFor": 21, "goalsAgainst": 15, "goalDiff": 6, "points": 23 },
+      { "rank": 8, "team": "Kocaelispor", "played": 13, "win": 7, "draw": 2, "loss": 4, "goalsFor": 16, "goalsAgainst": 11, "goalDiff": 5, "points": 23 },
+      { "rank": 9, "team": "Çaykur Rizespor", "played": 13, "win": 6, "draw": 2, "loss": 5, "goalsFor": 18, "goalsAgainst": 18, "goalDiff": 0, "points": 20 },
+      { "rank": 10, "team": "Göztepe", "played": 13, "win": 5, "draw": 3, "loss": 5, "goalsFor": 23, "goalsAgainst": 20, "goalDiff": 3, "points": 18 },
+      { "rank": 11, "team": "Çorum FK", "played": 13, "win": 5, "draw": 1, "loss": 7, "goalsFor": 23, "goalsAgainst": 26, "goalDiff": -3, "points": 16 },
+      { "rank": 12, "team": "Gençlerbirliği", "played": 13, "win": 4, "draw": 2, "loss": 7, "goalsFor": 14, "goalsAgainst": 24, "goalDiff": -10, "points": 14 },
+      { "rank": 13, "team": "Erzurumspor FK", "played": 13, "win": 4, "draw": 2, "loss": 7, "goalsFor": 10, "goalsAgainst": 21, "goalDiff": -11, "points": 14 },
+      { "rank": "14", "team": "Alanyaspor", "played": 13, "win": 3, "draw": 3, "loss": 7, "goalsFor": 11, "goalsAgainst": 22, "goalDiff": -11, "points": 12 },
+      { "rank": 15, "team": "Konyaspor", "played": 13, "win": 3, "draw": 2, "loss": 8, "goalsFor": 10, "goalsAgainst": 19, "goalDiff": -9, "points": 11 },
+      { "rank": 16, "team": "Samsunspor", "played": 13, "win": 3, "draw": 1, "loss": 9, "goalsFor": 15, "goalsAgainst": 29, "goalDiff": -14, "points": 10 },
+      { "rank": 17, "team": "Gaziantep FK", "played": 13, "win": 2, "draw": 2, "loss": 9, "goalsFor": 10, "goalsAgainst": 22, "goalDiff": -12, "points": 8 },
+      { "rank": 18, "team": "Eyüpspor", "played": 13, "win": 1, "draw": 0, "loss": 12, "goalsFor": 4, "goalsAgainst": 36, "goalDiff": -32, "points": 3 }
     ],
     "2": [
       { "rank": 1, "team": "Liverpool", "played": 5, "win": 5, "draw": 0, "loss": 0, "goalsFor": 13, "goalsAgainst": 2, "goalDiff": 11, "points": 15 },
@@ -18,10 +30,10 @@
       { "rank": 6, "team": "Arsenal", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 8, "goalsAgainst": 3, "goalDiff": 5, "points": 10 }
     ],
     "39": [
-      { "rank": 1, "team": "Liverpool", "played": 14, "win": 11, "draw": 2, "loss": 1, "goalsFor": 30, "goalsAgainst": 11, "goalDiff": 19, "points": 35 },
-      { "rank": 2, "team": "Arsenal", "played": 14, "win": 9, "draw": 3, "loss": 2, "goalsFor": 28, "goalsAgainst": 14, "goalDiff": 14, "points": 30 },
-      { "rank": 3, "team": "Chelsea", "played": 14, "win": 8, "draw": 4, "loss": 2, "goalsFor": 29, "goalsAgainst": 15, "goalDiff": 14, "points": 28 },
-      { "rank": 4, "team": "Manchester City", "played": 14, "win": 8, "draw": 3, "loss": 3, "goalsFor": 26, "goalsAgainst": 18, "goalDiff": 8, "points": 27 }
+      { "rank": 1, "team": "Liverpool", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 28, "goalsAgainst": 10, "goalDiff": 18, "points": 32 },
+      { "rank": 2, "team": "Arsenal", "played": 13, "win": 9, "draw": 2, "loss": 2, "goalsFor": 27, "goalsAgainst": 13, "goalDiff": 14, "points": 29 },
+      { "rank": 3, "team": "Chelsea", "played": 13, "win": 8, "draw": 3, "loss": 2, "goalsFor": 27, "goalsAgainst": 14, "goalDiff": 13, "points": 27 },
+      { "rank": 4, "team": "Manchester City", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 24, "goalsAgainst": 16, "goalDiff": 8, "points": 26 }
     ],
     "140": [
       { "rank": 1, "team": "Barcelona", "played": 14, "win": 11, "draw": 1, "loss": 2, "goalsFor": 40, "goalsAgainst": 14, "goalDiff": 26, "points": 34 },
