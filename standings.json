@@ -1,5 +1,5 @@
 {
-  "season": "2026-2027 (13. Hafta Sonu)",
+  "season": "2026-2027 (Güncel)",
   "tables": {
     "203": [
       { "rank": 1, "team": "Galatasaray", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 30, "goalsAgainst": 17, "goalDiff": 13, "points": 32 },
@@ -15,55 +15,109 @@
       { "rank": 11, "team": "Çorum FK", "played": 13, "win": 5, "draw": 1, "loss": 7, "goalsFor": 23, "goalsAgainst": 26, "goalDiff": -3, "points": 16 },
       { "rank": 12, "team": "Gençlerbirliği", "played": 13, "win": 4, "draw": 2, "loss": 7, "goalsFor": 14, "goalsAgainst": 24, "goalDiff": -10, "points": 14 },
       { "rank": 13, "team": "Erzurumspor FK", "played": 13, "win": 4, "draw": 2, "loss": 7, "goalsFor": 10, "goalsAgainst": 21, "goalDiff": -11, "points": 14 },
-      { "rank": "14", "team": "Alanyaspor", "played": 13, "win": 3, "draw": 3, "loss": 7, "goalsFor": 11, "goalsAgainst": 22, "goalDiff": -11, "points": 12 },
+      { "rank": 14, "team": "Alanyaspor", "played": 13, "win": 3, "draw": 3, "loss": 7, "goalsFor": 11, "goalsAgainst": 22, "goalDiff": -11, "points": 12 },
       { "rank": 15, "team": "Konyaspor", "played": 13, "win": 3, "draw": 2, "loss": 8, "goalsFor": 10, "goalsAgainst": 19, "goalDiff": -9, "points": 11 },
       { "rank": 16, "team": "Samsunspor", "played": 13, "win": 3, "draw": 1, "loss": 9, "goalsFor": 15, "goalsAgainst": 29, "goalDiff": -14, "points": 10 },
       { "rank": 17, "team": "Gaziantep FK", "played": 13, "win": 2, "draw": 2, "loss": 9, "goalsFor": 10, "goalsAgainst": 22, "goalDiff": -12, "points": 8 },
       { "rank": 18, "team": "Eyüpspor", "played": 13, "win": 1, "draw": 0, "loss": 12, "goalsFor": 4, "goalsAgainst": 36, "goalDiff": -32, "points": 3 }
     ],
     "2": [
-      { "rank": 1, "team": "Liverpool", "played": 5, "win": 5, "draw": 0, "loss": 0, "goalsFor": 13, "goalsAgainst": 2, "goalDiff": 11, "points": 15 },
-      { "rank": 2, "team": "Inter", "played": 5, "win": 4, "draw": 1, "loss": 0, "goalsFor": 9, "goalsAgainst": 1, "goalDiff": 8, "points": 13 },
-      { "rank": 3, "team": "Barcelona", "played": 5, "win": 4, "draw": 0, "loss": 1, "goalsFor": 16, "goalsAgainst": 5, "goalDiff": 11, "points": 12 },
-      { "rank": 4, "team": "Real Madrid", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 11, "goalsAgainst": 6, "goalDiff": 5, "points": 10 },
-      { "rank": 5, "team": "Galatasaray", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 10, "goalsAgainst": 7, "goalDiff": 3, "points": 10 },
-      { "rank": 6, "team": "Arsenal", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 8, "goalsAgainst": 3, "goalDiff": 5, "points": 10 }
+      { "rank": 1, "team": "Real Madrid", "played": 5, "win": 5, "draw": 0, "loss": 0, "goalsFor": 14, "goalsAgainst": 4, "goalDiff": 10, "points": 15 },
+      { "rank": 2, "team": "Paris Saint-Germain", "played": 5, "win": 4, "draw": 1, "loss": 0, "goalsFor": 18, "goalsAgainst": 3, "goalDiff": 15, "points": 13 },
+      { "rank": 3, "team": "Como", "played": 5, "win": 4, "draw": 0, "loss": 1, "goalsFor": 19, "goalsAgainst": 5, "goalDiff": 14, "points": 12 },
+      { "rank": 4, "team": "Barcelona", "played": 5, "win": 4, "draw": 0, "loss": 1, "goalsFor": 16, "goalsAgainst": 5, "goalDiff": 11, "points": 12 },
+      { "rank": 5, "team": "Liverpool", "played": 5, "win": 4, "draw": 0, "loss": 1, "goalsFor": 12, "goalsAgainst": 5, "goalDiff": 7, "points": 12 },
+      { "rank": 6, "team": "Real Betis", "played": 5, "win": 4, "draw": 0, "loss": 1, "goalsFor": 10, "goalsAgainst": 6, "goalDiff": 4, "points": 12 },
+      { "rank": 7, "team": "Arsenal", "played": 5, "win": 3, "draw": 2, "loss": 0, "goalsFor": 9, "goalsAgainst": 4, "goalDiff": 5, "points": 11 },
+      { "rank": 8, "team": "Manchester City", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 11, "goalsAgainst": 6, "goalDiff": 5, "points": 10 },
+      { "rank": 9, "team": "Sporting CP", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 10, "goalsAgainst": 6, "goalDiff": 4, "points": 10 },
+      { "rank": 10, "team": "Borussia Dortmund", "played": 5, "win": 3, "draw": 1, "loss": 1, "goalsFor": 9, "goalsAgainst": 7, "goalDiff": 2, "points": 10 },
+      { "rank": 11, "team": "Aston Villa", "played": 5, "win": 3, "draw": 0, "loss": 2, "goalsFor": 10, "goalsAgainst": 5, "goalDiff": 5, "points": 9 },
+      { "rank": 12, "team": "Inter", "played": 5, "win": 3, "draw": 0, "loss": 2, "goalsFor": 9, "goalsAgainst": 5, "goalDiff": 4, "points": 9 },
+      { "rank": 13, "team": "Club Brugge", "played": 5, "win": 3, "draw": 0, "loss": 2, "goalsFor": 8, "goalsAgainst": 7, "goalDiff": 1, "points": 9 },
+      { "rank": 14, "team": "Galatasaray", "played": 5, "win": 3, "draw": 0, "loss": 2, "goalsFor": 8, "goalsAgainst": 8, "goalDiff": 0, "points": 9 },
+      { "rank": 15, "team": "Bayern München", "played": 5, "win": 2, "draw": 2, "loss": 1, "goalsFor": 12, "goalsAgainst": 6, "goalDiff": 6, "points": 8 },
+      { "rank": 16, "team": "Fenerbahçe", "played": 5, "win": 2, "draw": 2, "loss": 1, "goalsFor": 6, "goalsAgainst": 10, "goalDiff": -4, "points": 8 },
+      { "rank": 17, "team": "Stuttgart", "played": 5, "win": 2, "draw": 1, "loss": 2, "goalsFor": 8, "goalsAgainst": 7, "goalDiff": 1, "points": 7 },
+      { "rank": 18, "team": "Atletico Madrid", "played": 5, "win": 2, "draw": 1, "loss": 2, "goalsFor": 7, "goalsAgainst": 6, "goalDiff": 1, "points": 7 },
+      { "rank": 19, "team": "Manchester United", "played": 5, "win": 2, "draw": 1, "loss": 2, "goalsFor": 7, "goalsAgainst": 7, "goalDiff": 0, "points": 7 }
     ],
     "39": [
-      { "rank": 1, "team": "Liverpool", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 28, "goalsAgainst": 10, "goalDiff": 18, "points": 32 },
-      { "rank": 2, "team": "Arsenal", "played": 13, "win": 9, "draw": 2, "loss": 2, "goalsFor": 27, "goalsAgainst": 13, "goalDiff": 14, "points": 29 },
-      { "rank": 3, "team": "Chelsea", "played": 13, "win": 8, "draw": 3, "loss": 2, "goalsFor": 27, "goalsAgainst": 14, "goalDiff": 13, "points": 27 },
-      { "rank": 4, "team": "Manchester City", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 24, "goalsAgainst": 16, "goalDiff": 8, "points": 26 }
+      { "rank": 1, "team": "Arsenal", "played": 13, "win": 9, "draw": 3, "loss": 1, "goalsFor": 24, "goalsAgainst": 14, "goalDiff": 10, "points": 30 },
+      { "rank": 2, "team": "Manchester City", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 26, "goalsAgainst": 16, "goalDiff": 10, "points": 26 },
+      { "rank": 3, "team": "Liverpool", "played": 13, "win": 7, "draw": 4, "loss": 2, "goalsFor": 23, "goalsAgainst": 14, "goalDiff": 9, "points": 25 },
+      { "rank": 4, "team": "Brighton", "played": 13, "win": 7, "draw": 2, "loss": 4, "goalsFor": 29, "goalsAgainst": 13, "goalDiff": 16, "points": 23 },
+      { "rank": 5, "team": "AFC Bournemouth", "played": 13, "win": 6, "draw": 4, "loss": 3, "goalsFor": 20, "goalsAgainst": 15, "goalDiff": 5, "points": 22 },
+      { "rank": 6, "team": "Brentford", "played": 13, "win": 5, "draw": 6, "loss": 2, "goalsFor": 25, "goalsAgainst": 12, "goalDiff": 13, "points": 21 },
+      { "rank": 7, "team": "Leeds United", "played": 13, "win": 5, "draw": 5, "loss": 3, "goalsFor": 20, "goalsAgainst": 14, "goalDiff": 6, "points": 20 },
+      { "rank": 8, "team": "Chelsea", "played": 13, "win": 6, "draw": 1, "loss": 6, "goalsFor": 19, "goalsAgainst": 19, "goalDiff": 0, "points": 19 },
+      { "rank": 9, "team": "Newcastle United", "played": 13, "win": 5, "draw": 4, "loss": 4, "goalsFor": 17, "goalsAgainst": 18, "goalDiff": -1, "points": 19 },
+      { "rank": 10, "team": "Hull City", "played": 13, "win": 4, "draw": 6, "loss": 3, "goalsFor": 18, "goalsAgainst": 15, "goalDiff": 3, "points": 18 },
+      { "rank": 11, "team": "Tottenham", "played": 12, "win": 5, "draw": 3, "loss": 4, "goalsFor": 19, "goalsAgainst": 16, "goalDiff": 3, "points": 18 },
+      { "rank": 12, "team": "Aston Villa", "played": 13, "win": 4, "draw": 6, "loss": 3, "goalsFor": 16, "goalsAgainst": 18, "goalDiff": -2, "points": 18 },
+      { "rank": 13, "team": "Everton", "played": 13, "win": 4, "draw": 5, "loss": 4, "goalsFor": 14, "goalsAgainst": 17, "goalDiff": -3, "points": 17 },
+      { "rank": 14, "team": "Coventry City", "played": 13, "win": 5, "draw": 0, "loss": 8, "goalsFor": 15, "goalsAgainst": 24, "goalDiff": -9, "points": 15 },
+      { "rank": 15, "team": "Nottingham Forest", "played": 13, "win": 3, "draw": 4, "loss": 6, "goalsFor": 13, "goalsAgainst": 18, "goalDiff": -5, "points": 13 },
+      { "rank": 16, "team": "Ipswich Town", "played": 13, "win": 3, "draw": 3, "loss": 7, "goalsFor": 12, "goalsAgainst": 21, "goalDiff": -9, "points": 12 },
+      { "rank": 17, "team": "Fulham", "played": 12, "win": 2, "draw": 5, "loss": 5, "goalsFor": 13, "goalsAgainst": 16, "goalDiff": -3, "points": 11 },
+      { "rank": 18, "team": "Sunderland", "played": 13, "win": 2, "draw": 3, "loss": 8, "goalsFor": 11, "goalsAgainst": 23, "goalDiff": -12, "points": 9 },
+      { "rank": 19, "team": "Manchester United", "played": 13, "win": 1, "draw": 5, "loss": 7, "goalsFor": 10, "goalsAgainst": 24, "goalDiff": -14, "points": 8 },
+      { "rank": 20, "team": "Crystal Palace", "played": 13, "win": 2, "draw": 1, "loss": 10, "goalsFor": 9, "goalsAgainst": 26, "goalDiff": -17, "points": 7 }
     ],
     "140": [
-      { "rank": 1, "team": "Barcelona", "played": 14, "win": 11, "draw": 1, "loss": 2, "goalsFor": 40, "goalsAgainst": 14, "goalDiff": 26, "points": 34 },
-      { "rank": 2, "team": "Real Madrid", "played": 14, "win": 10, "draw": 3, "loss": 1, "goalsFor": 31, "goalsAgainst": 12, "goalDiff": 19, "points": 33 },
-      { "rank": 3, "team": "Atletico Madrid", "played": 14, "win": 9, "draw": 4, "loss": 1, "goalsFor": 25, "goalsAgainst": 9, "goalDiff": 16, "points": 31 },
-      { "rank": 4, "team": "Athletic Bilbao", "played": 14, "win": 7, "draw": 5, "loss": 2, "goalsFor": 21, "goalsAgainst": 13, "goalDiff": 8, "points": 26 }
+      { "rank": 1, "team": "Barcelona", "played": 15, "win": 14, "draw": 0, "loss": 1, "goalsFor": 58, "goalsAgainst": 17, "goalDiff": 41, "points": 42 },
+      { "rank": 2, "team": "Real Madrid", "played": 15, "win": 12, "draw": 0, "loss": 3, "goalsFor": 38, "goalsAgainst": 13, "goalDiff": 25, "points": 36 },
+      { "rank": 3, "team": "Atlético Madrid", "played": 15, "win": 11, "draw": 1, "loss": 3, "goalsFor": 30, "goalsAgainst": 14, "goalDiff": 16, "points": 34 },
+      { "rank": 4, "team": "Real Betis", "played": 14, "win": 8, "draw": 3, "loss": 3, "goalsFor": 21, "goalsAgainst": 17, "goalDiff": 4, "points": 27 },
+      { "rank": 5, "team": "Sevilla", "played": 14, "win": 6, "draw": 4, "loss": 4, "goalsFor": 22, "goalsAgainst": 22, "goalDiff": 0, "points": 22 },
+      { "rank": 6, "team": "Real Sociedad", "played": 15, "win": 7, "draw": 1, "loss": 7, "goalsFor": 25, "goalsAgainst": 31, "goalDiff": -6, "points": 22 },
+      { "rank": 7, "team": "Racing Santander", "played": 14, "win": 6, "draw": 2, "loss": 6, "goalsFor": 23, "goalsAgainst": 33, "goalDiff": -10, "points": 20 },
+      { "rank": 8, "team": "Athletic Bilbao", "played": 13, "win": 5, "draw": 4, "loss": 4, "goalsFor": 19, "goalsAgainst": 15, "goalDiff": 4, "points": 19 },
+      { "rank": 9, "team": "Deportivo Alavés", "played": 14, "win": 5, "draw": 4, "loss": 5, "goalsFor": 20, "goalsAgainst": 19, "goalDiff": 1, "points": 19 },
+      { "rank": 10, "team": "Villarreal", "played": 14, "win": 5, "draw": 3, "loss": 6, "goalsFor": 21, "goalsAgainst": 19, "goalDiff": 2, "points": 18 }
     ],
     "135": [
-      { "rank": 1, "team": "Napoli", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 23, "goalsAgainst": 9, "goalDiff": 14, "points": 32 },
-      { "rank": 2, "team": "Inter", "played": 13, "win": 9, "draw": 3, "loss": 1, "goalsFor": 30, "goalsAgainst": 13, "goalDiff": 17, "points": 30 },
-      { "rank": 3, "team": "Atalanta", "played": 13, "win": 9, "draw": 1, "loss": 3, "goalsFor": 32, "goalsAgainst": 16, "goalDiff": 16, "points": 28 },
-      { "rank": 4, "team": "Juventus", "played": 13, "win": 7, "draw": 6, "loss": 0, "goalsFor": 21, "goalsAgainst": 8, "goalDiff": 13, "points": 27 }
+      { "rank": 1, "team": "Lazio", "played": 13, "win": 11, "draw": 2, "loss": 0, "goalsFor": 30, "goalsAgainst": 10, "goalDiff": 20, "points": 35 },
+      { "rank": 2, "team": "AS Roma", "played": 13, "win": 10, "draw": 3, "loss": 0, "goalsFor": 40, "goalsAgainst": 11, "goalDiff": 29, "points": 33 },
+      { "rank": 3, "team": "Inter", "played": 13, "win": 10, "draw": 2, "loss": 1, "goalsFor": 36, "goalsAgainst": 17, "goalDiff": 19, "points": 32 },
+      { "rank": 4, "team": "AC Milan", "played": 13, "win": 9, "draw": 3, "loss": 1, "goalsFor": 29, "goalsAgainst": 14, "goalDiff": 15, "points": 30 },
+      { "rank": 5, "team": "Como", "played": 13, "win": 9, "draw": 2, "loss": 2, "goalsFor": 23, "goalsAgainst": 10, "goalDiff": 13, "points": 29 },
+      { "rank": 6, "team": "Frosinone", "played": 13, "win": 7, "draw": 2, "loss": 4, "goalsFor": 28, "goalsAgainst": 20, "goalDiff": 8, "points": 23 },
+      { "rank": 7, "team": "Juventus", "played": 13, "win": 6, "draw": 3, "loss": 4, "goalsFor": 19, "goalsAgainst": 15, "goalDiff": 4, "points": 21 },
+      { "rank": 8, "team": "Napoli", "played": 13, "win": 5, "draw": 4, "loss": 4, "goalsFor": 19, "goalsAgainst": 14, "goalDiff": 5, "points": 19 },
+      { "rank": 9, "team": "Bologna", "played": 13, "win": 5, "draw": 4, "loss": 4, "goalsFor": 17, "goalsAgainst": 15, "goalDiff": 2, "points": 19 },
+      { "rank": 10, "team": "Atalanta", "played": 13, "win": 5, "draw": 3, "loss": 5, "goalsFor": 23, "goalsAgainst": 25, "goalDiff": -2, "points": 18 }
     ],
     "78": [
-      { "rank": 1, "team": "Bayern München", "played": 12, "win": 9, "draw": 3, "loss": 0, "goalsFor": 36, "goalsAgainst": 9, "goalDiff": 27, "points": 30 },
-      { "rank": 2, "team": "Eintracht Frankfurt", "played": 12, "win": 8, "draw": 2, "loss": 2, "goalsFor": 29, "goalsAgainst": 16, "goalDiff": 13, "points": 26 },
-      { "rank": 3, "team": "Bayer Leverkusen", "played": 12, "win": 7, "draw": 4, "loss": 1, "goalsFor": 27, "goalsAgainst": 18, "goalDiff": 9, "points": 25 },
-      { "rank": 4, "team": "Borussia Dortmund", "played": 12, "win": 6, "draw": 3, "loss": 3, "goalsFor": 23, "goalsAgainst": 18, "goalDiff": 5, "points": 21 }
+      { "rank": 1, "team": "Borussia Dortmund", "played": 11, "win": 7, "draw": 3, "loss": 1, "goalsFor": 18, "goalsAgainst": 9, "goalDiff": 9, "points": 24 },
+      { "rank": 2, "team": "Bayern München", "played": 11, "win": 6, "draw": 5, "loss": 0, "goalsFor": 30, "goalsAgainst": 10, "goalDiff": 20, "points": 23 },
+      { "rank": 3, "team": "SC Freiburg", "played": 11, "win": 7, "draw": 2, "loss": 2, "goalsFor": 23, "goalsAgainst": 12, "goalDiff": 11, "points": 23 },
+      { "rank": 4, "team": "RB Leipzig", "played": 11, "win": 7, "draw": 1, "loss": 3, "goalsFor": 34, "goalsAgainst": 16, "goalDiff": 18, "points": 22 },
+      { "rank": 5, "team": "Bayer Leverkusen", "played": 11, "win": 7, "draw": 1, "loss": 3, "goalsFor": 26, "goalsAgainst": 18, "goalDiff": 8, "points": 22 },
+      { "rank": 6, "team": "Werder Bremen", "played": 11, "win": 5, "draw": 4, "loss": 2, "goalsFor": 24, "goalsAgainst": 18, "goalDiff": 6, "points": 19 },
+      { "rank": 7, "team": "Eintracht Frankfurt", "played": 11, "win": 4, "draw": 4, "loss": 3, "goalsFor": 18, "goalsAgainst": 22, "goalDiff": -4, "points": 16 },
+      { "rank": 8, "team": "FC Augsburg", "played": 11, "win": 4, "draw": 3, "loss": 4, "goalsFor": 27, "goalsAgainst": 21, "goalDiff": 6, "points": 15 },
+      { "rank": 9, "team": "VfB Stuttgart", "played": 11, "win": 4, "draw": 2, "loss": 5, "goalsFor": 17, "goalsAgainst": 17, "goalDiff": 0, "points": 14 }
     ],
     "61": [
-      { "rank": 1, "team": "Paris Saint-Germain", "played": 13, "win": 10, "draw": 3, "loss": 0, "goalsFor": 36, "goalsAgainst": 11, "goalDiff": 25, "points": 33 },
-      { "rank": 2, "team": "AS Monaco", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 23, "goalsAgainst": 12, "goalDiff": 11, "points": 26 },
-      { "rank": 3, "team": "Olympique Marseille", "played": 13, "win": 8, "draw": 2, "loss": 3, "goalsFor": 28, "goalsAgainst": 17, "goalDiff": 11, "points": 26 },
-      { "rank": 4, "team": "Lille", "played": 13, "win": 6, "draw": 5, "loss": 2, "goalsFor": 20, "goalsAgainst": 13, "goalDiff": 7, "points": 23 }
+      { "rank": 1, "team": "Paris Saint-Germain", "played": 12, "win": 9, "draw": 2, "loss": 1, "goalsFor": 27, "goalsAgainst": 12, "goalDiff": 15, "points": 29 },
+      { "rank": 2, "team": "Paris FC", "played": 12, "win": 7, "draw": 2, "loss": 3, "goalsFor": 21, "goalsAgainst": 11, "goalDiff": 10, "points": 23 },
+      { "rank": 3, "team": "Olympique Marseille", "played": 12, "win": 7, "draw": 0, "loss": 5, "goalsFor": 26, "goalsAgainst": 17, "goalDiff": 9, "points": 21 },
+      { "rank": 4, "team": "Brest", "played": 12, "win": 6, "draw": 3, "loss": 3, "goalsFor": 20, "goalsAgainst": 12, "goalDiff": 8, "points": 21 },
+      { "rank": 5, "team": "LOSC Lille", "played": 12, "win": 6, "draw": 3, "loss": 3, "goalsFor": 15, "goalsAgainst": 10, "goalDiff": 5, "points": 21 },
+      { "rank": 6, "team": "OGC Nice", "played": 12, "win": 6, "draw": 2, "loss": 4, "goalsFor": 21, "goalsAgainst": 16, "goalDiff": 5, "points": 20 },
+      { "rank": 7, "team": "Olympique Lyonnais", "played": 12, "win": 6, "draw": 2, "loss": 4, "goalsFor": 17, "goalsAgainst": 12, "goalDiff": 5, "points": 20 },
+      { "rank": 8, "team": "AS Monaco", "played": 12, "win": 5, "draw": 5, "loss": 2, "goalsFor": 17, "goalsAgainst": 13, "goalDiff": 4, "points": 20 }
     ],
     "94": [
-      { "rank": 1, "team": "Sporting CP", "played": 12, "win": 11, "draw": 0, "loss": 1, "goalsFor": 39, "goalsAgainst": 7, "goalDiff": 32, "points": 33 },
-      { "rank": 2, "team": "FC Porto", "played": 12, "win": 10, "draw": 0, "loss": 2, "goalsFor": 30, "goalsAgainst": 8, "goalDiff": 22, "points": 30 },
-      { "rank": 3, "team": "Benfica", "played": 12, "win": 9, "draw": 1, "loss": 2, "goalsFor": 29, "goalsAgainst": 8, "goalDiff": 21, "points": 28 },
-      { "rank": 4, "team": "SC Braga", "played": 12, "win": 7, "draw": 2, "loss": 3, "goalsFor": 22, "goalsAgainst": 12, "goalDiff": 10, "points": 23 }
+      { "rank": 1, "team": "FC Porto", "played": 12, "win": 12, "draw": 0, "loss": 0, "goalsFor": 29, "goalsAgainst": 5, "goalDiff": 24, "points": 36 },
+      { "rank": 2, "team": "SL Benfica", "played": 12, "win": 10, "draw": 1, "loss": 1, "goalsFor": 34, "goalsAgainst": 10, "goalDiff": 24, "points": 31 },
+      { "rank": 3, "team": "Sporting CP", "played": 12, "win": 7, "draw": 3, "loss": 2, "goalsFor": 24, "goalsAgainst": 13, "goalDiff": 11, "points": 24 },
+      { "rank": 4, "team": "Santa Clara", "played": 12, "win": 7, "draw": 3, "loss": 2, "goalsFor": 18, "goalsAgainst": 8, "goalDiff": 10, "points": 24 },
+      { "rank": 5, "team": "Gil Vicente", "played": 12, "win": 6, "draw": 3, "loss": 3, "goalsFor": 14, "goalsAgainst": 9, "goalDiff": 5, "points": 21 },
+      { "rank": 6, "team": "FC Arouca", "played": 12, "win": 6, "draw": 3, "loss": 3, "goalsFor": 13, "goalsAgainst": 8, "goalDiff": 5, "points": 21 },
+      { "rank": 7, "team": "Académico Viseu", "played": 12, "win": 6, "draw": 2, "loss": 4, "goalsFor": 16, "goalsAgainst": 15, "goalDiff": 1, "points": 20 },
+      { "rank": 8, "team": "SC Braga", "played": 12, "win": 5, "draw": 3, "loss": 4, "goalsFor": 14, "goalsAgainst": 12, "goalDiff": 2, "points": 18 }
     ]
   }
 }
