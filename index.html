@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Futbol Arena — Fikstür, Puan Tablosu & Oyun Merkezi</title>
+  <title>Futbol Arena — API-Football Canlı Fikstür & Puan Tablosu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -30,9 +30,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="sport-font text-lg md:text-xl font-bold tracking-wide text-white uppercase">Futbol Arena</h1>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">v2 PRO</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">API-SPORTS</span>
           </div>
-          <p class="text-[11px] text-slate-400">7 Büyük Lig + Şampiyonlar Ligi • Fikstür & Puan Durumu</p>
+          <p class="text-[11px] text-slate-400">7 Büyük Lig + Şampiyonlar Ligi • Gerçek Fikstür & Puan Durumu</p>
         </div>
       </div>
 
@@ -69,11 +69,11 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="sport-font text-xl md:text-2xl font-bold text-white uppercase">Lig Fikstürü & Puan Durumu</h2>
-            <p id="cacheInfoText" class="text-xs text-slate-400 mt-0.5">Veriler yükleniyor...</p>
+            <p id="cacheInfoText" class="text-xs text-slate-400 mt-0.5">Veriler hazırlanıyor...</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Alt Görünüm: Fikstür / Puan Tablosu -->
+            <!-- Alt Görünüm: Maçlar / Puan Tablosu -->
             <div class="bg-slate-950 p-1 rounded-xl border border-white/10 flex text-xs font-bold">
               <button id="panelFixturesBtn" onclick="setSubPanel('fixtures')"
                 class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition">
@@ -85,23 +85,19 @@
               </button>
             </div>
 
-            <!-- Yaklaşan / Sonuçlar / Tüm Sezon Switch -->
-            <div id="matchModeSwitch" class="bg-slate-950 p-1 rounded-xl border border-white/10 flex text-xs font-bold">
-              <button id="modeUpcomingBtn" onclick="setFixtureMode('upcoming')"
-                class="px-2.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold transition">
-                Yaklaşan
-              </button>
-              <button id="modePastBtn" onclick="setFixtureMode('past')"
-                class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
-                Sonuçlar
-              </button>
-              <button id="modeSeasonBtn" onclick="setFixtureMode('season')"
-                class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
-                Tüm Maçlar
-              </button>
+            <!-- Tarih Seçici -->
+            <div id="dateControls" class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-white/10 text-xs font-bold">
+              <button onclick="shiftFixtureDate(-1)" title="Önceki Gün"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 transition">◀</button>
+              <input id="fixtureDateInput" type="date" onchange="onDateInputChange()"
+                class="bg-transparent text-sky-300 font-bold px-1.5 focus:outline-none text-xs" />
+              <button onclick="shiftFixtureDate(1)" title="Sonraki Gün"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 transition">▶</button>
+              <button onclick="goTodayFixtures()"
+                class="px-2.5 py-1.5 rounded-lg bg-sky-400/15 text-sky-300 hover:bg-sky-400/25 transition">Bugün</button>
             </div>
 
-            <button onclick="forceRefreshAll()" title="Verileri Şimdi Güncelle"
+            <button onclick="forceRefreshAll()" title="Kota Harcayarak Şimdi Güncelle"
               class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-emerald-300 transition">
               🔄 Yenile
             </button>
@@ -111,10 +107,10 @@
         <!-- LİG SEÇİCİ -->
         <div id="leaguePills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-        <!-- TAKIM / HAFTA ARAMA -->
+        <!-- TAKIM ARAMA -->
         <div class="relative">
           <input id="teamSearchInput" type="text" oninput="renderCurrentPanel()"
-            placeholder="Takım veya hafta ara... (ör. Galatasaray, Real Madrid, Arsenal, Inter, Bayern, Benfica, 14. Hafta)"
+            placeholder="Takım veya lig ara... (ör. Galatasaray, Fenerbahçe, Real Madrid, Arsenal, Inter, Bayern, Benfica)"
             class="w-full bg-slate-950/90 border border-white/10 focus:border-emerald-400 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
         </div>
       </div>
@@ -122,8 +118,8 @@
       <!-- YÜKLENİYOR DURUMU -->
       <div id="loadingBox" class="hidden bg-slate-900/60 border border-white/10 rounded-3xl p-10 text-center">
         <div class="inline-block w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p class="text-sm font-bold text-slate-200">Geniş fikstür ve puan tabloları çekiliyor...</p>
-        <p class="text-xs text-slate-400 mt-1">Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa, Portekiz ve Şampiyonlar Ligi işleniyor.</p>
+        <p class="text-sm font-bold text-slate-200">API-Football verileri çekiliyor...</p>
+        <p class="text-xs text-slate-400 mt-1">Seçili günün maçları ve 8 ligin puan tabloları işleniyor.</p>
       </div>
 
       <!-- MAÇ LİSTESİ -->
@@ -162,27 +158,39 @@
   </main>
 
   <script>
+    const API_SPORTS_KEY = "74f9f2c5b4843bb348e37bfacfe58a0a";
+    const API_BASE = "https://v3.football.api-sports.io";
     const DB_URL = "https://ortak-oyuncu-f46db-default-rtdb.europe-west1.firebasedatabase.app";
-    const SPORTS_API_BASE = "https://www.thesportsdb.com/api/v1/json/123";
-    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const CACHE_TTL_MS = 30 * 60 * 1000;
+    const CURRENT_SEASON = 2026;
 
     const LEAGUES = [
-      { id: "ALL", name: "Tümü (8 Lig)", flag: "🌍", season: "2026-2027" },
-      { id: "4339", name: "Süper Lig", flag: "🇹🇷", season: "2026-2027" },
-      { id: "4480", name: "Şampiyonlar Ligi", flag: "🏆", season: "2026-2027" },
-      { id: "4328", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", season: "2026-2027" },
-      { id: "4335", name: "LaLiga", flag: "🇪🇸", season: "2026-2027" },
-      { id: "4332", name: "Serie A", flag: "🇮🇹", season: "2026-2027" },
-      { id: "4331", name: "Bundesliga", flag: "🇩🇪", season: "2026-2027" },
-      { id: "4334", name: "Ligue 1", flag: "🇫🇷", season: "2026-2027" },
-      { id: "4344", name: "Primeira Liga", flag: "🇵🇹", season: "2026-2027" }
+      { id: "ALL", name: "Tümü (8 Lig)", flag: "🌍" },
+      { id: "203", name: "Süper Lig", flag: "🇹🇷" },
+      { id: "2", name: "Şampiyonlar Ligi", flag: "🏆" },
+      { id: "39", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+      { id: "140", name: "LaLiga", flag: "🇪🇸" },
+      { id: "135", name: "Serie A", flag: "🇮🇹" },
+      { id: "78", name: "Bundesliga", flag: "🇩🇪" },
+      { id: "61", name: "Ligue 1", flag: "🇫🇷" },
+      { id: "94", name: "Primeira Liga", flag: "🇵🇹" }
     ];
 
     let selectedLeague = "ALL";
-    let subPanel = "fixtures"; // 'fixtures' | 'standings'
-    let fixtureMode = "upcoming"; // 'upcoming' | 'past' | 'season'
-    let allMatches = [];
+    let subPanel = "fixtures";
+    let selectedDateStr = getIstanbulTodayStr();
+    let dayMatches = [];
     let standingsByLeague = {};
+
+    function getIstanbulTodayStr() {
+      return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+    }
+
+    function shiftDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return dt.toISOString().slice(0, 10);
+    }
 
     function switchMainTab(tabId) {
       ["fixtures", "game321", "gamexox", "gamecareer"].forEach(id => {
@@ -204,20 +212,20 @@
       subPanel = panel;
       const fBtn = document.getElementById("panelFixturesBtn");
       const sBtn = document.getElementById("panelStandingsBtn");
-      const modeSwitch = document.getElementById("matchModeSwitch");
+      const dateControls = document.getElementById("dateControls");
       const fBox = document.getElementById("fixturesContainer");
       const sBox = document.getElementById("standingsContainer");
 
       if (panel === "fixtures") {
         fBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
         sBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-        modeSwitch.classList.remove("hidden");
+        dateControls.classList.remove("hidden");
         fBox.classList.remove("hidden");
         sBox.classList.add("hidden");
       } else {
         sBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
         fBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-        modeSwitch.classList.add("hidden");
+        dateControls.classList.add("hidden");
         fBox.classList.add("hidden");
         sBox.classList.remove("hidden");
       }
@@ -244,26 +252,28 @@
 
     function selectLeague(id) {
       selectedLeague = id;
-      if (id === "ALL" && subPanel === "standings") {
-        // Tümü seçiliyken puan tablosunda tüm ligleri gösteririz
-      }
       buildLeaguePills();
       renderCurrentPanel();
     }
 
-    function setFixtureMode(mode) {
-      fixtureMode = mode;
-      const buttons = {
-        upcoming: { el: document.getElementById("modeUpcomingBtn"), active: "px-2.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold transition" },
-        past: { el: document.getElementById("modePastBtn"), active: "px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-extrabold transition" },
-        season: { el: document.getElementById("modeSeasonBtn"), active: "px-2.5 py-1.5 rounded-lg bg-purple-400 text-slate-950 font-extrabold transition" }
-      };
-      Object.entries(buttons).forEach(([key, cfg]) => {
-        cfg.el.className = key === mode
-          ? cfg.active
-          : "px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-      });
-      loadFixtures(false);
+    function onDateInputChange() {
+      const val = document.getElementById("fixtureDateInput").value;
+      if (val) {
+        selectedDateStr = val;
+        loadDateFixtures(false);
+      }
+    }
+
+    function shiftFixtureDate(delta) {
+      selectedDateStr = shiftDateStr(selectedDateStr, delta);
+      document.getElementById("fixtureDateInput").value = selectedDateStr;
+      loadDateFixtures(false);
+    }
+
+    function goTodayFixtures() {
+      selectedDateStr = getIstanbulTodayStr();
+      document.getElementById("fixtureDateInput").value = selectedDateStr;
+      loadDateFixtures(false);
     }
 
     async function fbGet(path) {
@@ -286,155 +296,119 @@
       } catch (_) {}
     }
 
-    function parseEventTimestamp(ev) {
-      if (ev.strTimestamp) {
-        const ts = Date.parse(ev.strTimestamp.endsWith("Z") ? ev.strTimestamp : ev.strTimestamp + "Z");
-        if (!Number.isNaN(ts)) return ts;
-      }
-      if (ev.dateEvent) {
-        const timePart = (ev.strTime || "18:00:00").slice(0, 8);
-        const ts = Date.parse(`${ev.dateEvent}T${timePart}Z`);
-        if (!Number.isNaN(ts)) return ts;
-      }
-      return Date.now();
+    async function apiFootballGet(endpointPath) {
+      const res = await fetch(`${API_BASE}/${endpointPath}`, {
+        method: "GET",
+        headers: { "x-apisports-key": API_SPORTS_KEY.trim() }
+      });
+      if (!res.ok) throw new Error(`HTTP_${res.status}`);
+      return await res.json();
     }
 
-    function formatTurkeyDateTime(ts) {
+    function formatTurkeyClock(isoDateStr) {
       try {
-        const d = new Date(ts);
-        const dateLabel = d.toLocaleDateString("tr-TR", {
+        const d = new Date(isoDateStr);
+        return d.toLocaleTimeString("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "--:--";
+      }
+    }
+
+    function formatTurkeyDateHeading(isoDateStr) {
+      try {
+        const d = new Date(isoDateStr);
+        return d.toLocaleDateString("tr-TR", {
           timeZone: "Europe/Istanbul",
           day: "2-digit",
           month: "long",
           weekday: "short"
         });
-        const timeLabel = d.toLocaleTimeString("tr-TR", {
-          timeZone: "Europe/Istanbul",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-        const dayKey = d.toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
-        return { dateLabel, timeLabel, dayKey };
       } catch (_) {
-        return { dateLabel: "Tarih Belirsiz", timeLabel: "--:--", dayKey: "9999-99-99" };
+        return selectedDateStr;
       }
     }
 
-    function mapEvents(events, leagueObj) {
-      return (Array.isArray(events) ? events : []).map(ev => {
-        const ts = parseEventTimestamp(ev);
-        const trTime = formatTurkeyDateTime(ts);
-        return {
-          idEvent: ev.idEvent,
-          leagueId: leagueObj.id,
-          leagueName: leagueObj.name,
-          leagueFlag: leagueObj.flag,
-          homeTeam: ev.strHomeTeam || "Ev Sahibi",
-          awayTeam: ev.strAwayTeam || "Deplasman",
-          homeBadge: ev.strHomeTeamBadge || "",
-          awayBadge: ev.strAwayTeamBadge || "",
-          homeScore: ev.intHomeScore,
-          awayScore: ev.intAwayScore,
-          status: ev.strStatus || "",
-          round: ev.intRound ? `${ev.intRound}. Hafta` : "",
-          ts,
-          dateLabel: trTime.dateLabel,
-          timeLabel: trTime.timeLabel,
-          dayKey: trTime.dayKey
-        };
-      });
-    }
-
-    async function fetchLeagueEvents(leagueObj, mode) {
-      try {
-        if (mode === "season") {
-          const [nextR, pastR, seasonR] = await Promise.all([
-            fetch(`${SPORTS_API_BASE}/eventsnextleague.php?id=${leagueObj.id}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-            fetch(`${SPORTS_API_BASE}/eventspastleague.php?id=${leagueObj.id}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-            fetch(`${SPORTS_API_BASE}/eventsseason.php?id=${leagueObj.id}&s=${encodeURIComponent(leagueObj.season)}`).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-          ]);
-          const combined = [
-            ...mapEvents(nextR.events, leagueObj),
-            ...mapEvents(pastR.events, leagueObj),
-            ...mapEvents(seasonR.events, leagueObj)
-          ];
-          const dedup = new Map();
-          for (const item of combined) {
-            dedup.set(String(item.idEvent || `${item.homeTeam}-${item.awayTeam}-${item.ts}`), item);
-          }
-          return Array.from(dedup.values());
-        } else {
-          const endpoint = mode === "upcoming" ? "eventsnextleague.php" : "eventspastleague.php";
-          const res = await fetch(`${SPORTS_API_BASE}/${endpoint}?id=${leagueObj.id}`);
-          if (!res.ok) return [];
-          const json = await res.json();
-          return mapEvents(json.events, leagueObj);
-        }
-      } catch (_) {
-        return [];
+    function getStatusBadgeInfo(shortCode, elapsed, isoDate) {
+      const liveCodes = ["1H", "2H", "HT", "ET", "BT", "P", "LIVE"];
+      const finishedCodes = ["FT", "AET", "PEN"];
+      if (liveCodes.includes(shortCode)) {
+        const label = shortCode === "HT" ? "İY" : (elapsed ? `${elapsed}'` : "CANLI");
+        return { kind: "live", text: `● ${label}` };
       }
-    }
-
-    async function fetchLeagueStandings(leagueObj) {
-      try {
-        const res = await fetch(`${SPORTS_API_BASE}/lookuptable.php?l=${leagueObj.id}&s=${encodeURIComponent(leagueObj.season)}`);
-        if (!res.ok) return [];
-        const json = await res.json();
-        const rows = Array.isArray(json.table) ? json.table : [];
-        return rows.map((r, idx) => ({
-          rank: Number(r.intRank || idx + 1),
-          team: r.strTeam || "Takım",
-          badge: r.strTeamBadge || "",
-          played: Number(r.intPlayed || 0),
-          win: Number(r.intWin || 0),
-          draw: Number(r.intDraw || 0),
-          loss: Number(r.intLoss || 0),
-          goalsFor: Number(r.intGoalsFor || 0),
-          goalsAgainst: Number(r.intGoalsAgainst || 0),
-          goalDiff: Number(r.intGoalDifference ?? (Number(r.intGoalsFor || 0) - Number(r.intGoalsAgainst || 0))),
-          points: Number(r.intPoints || 0),
-          form: r.strForm || ""
-        }));
-      } catch (_) {
-        return [];
+      if (finishedCodes.includes(shortCode)) {
+        return { kind: "finished", text: "MS" };
       }
+      return { kind: "scheduled", text: formatTurkeyClock(isoDate) };
     }
 
-    async function loadFixtures(forceFresh = false) {
+    async function loadDateFixtures(forceFresh = false) {
       const loadingBox = document.getElementById("loadingBox");
       const cacheInfo = document.getElementById("cacheInfoText");
-      const cacheKey = `futbol_arena_cache/fixtures_v2_${fixtureMode}`;
+      const safeDateKey = selectedDateStr.replace(/-/g, "_");
+      const cacheKey = `futbol_arena_cache/apif_day_${safeDateKey}`;
 
       loadingBox.classList.remove("hidden");
       document.getElementById("fixturesContainer").innerHTML = "";
 
       if (!forceFresh) {
         const cached = await fbGet(cacheKey);
-        if (cached && Array.isArray(cached.matches) && cached.matches.length > 0 && (Date.now() - (cached.updatedAt || 0) < CACHE_TTL_MS)) {
-          allMatches = cached.matches;
+        if (cached && Array.isArray(cached.matches) && (Date.now() - (cached.updatedAt || 0) < CACHE_TTL_MS)) {
+          dayMatches = cached.matches;
           const minsAgo = Math.max(0, Math.round((Date.now() - cached.updatedAt) / 60000));
-          cacheInfo.textContent = `Önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • ${allMatches.length} maç • TSİ`;
+          cacheInfo.textContent = `Firebase önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • Tarih: ${selectedDateStr} • TSİ`;
           loadingBox.classList.add("hidden");
           renderCurrentPanel();
           return;
         }
       }
 
-      const targetLeagues = LEAGUES.filter(l => l.id !== "ALL");
-      const results = await Promise.all(targetLeagues.map(lg => fetchLeagueEvents(lg, fixtureMode)));
-      const merged = results.flat();
+      try {
+        const data = await apiFootballGet(`fixtures?date=${encodeURIComponent(selectedDateStr)}`);
+        const allowedMap = new Map(LEAGUES.filter(l => l.id !== "ALL").map(l => [String(l.id), l]));
+        const rawList = Array.isArray(data.response) ? data.response : [];
 
-      merged.sort((a, b) => fixtureMode === "past" ? (b.ts - a.ts) : (a.ts - b.ts));
-      allMatches = merged;
+        const filteredMapped = rawList
+          .filter(item => allowedMap.has(String(item.league?.id)))
+          .map(item => {
+            const lg = allowedMap.get(String(item.league.id));
+            const iso = item.fixture?.date || `${selectedDateStr}T18:00:00Z`;
+            const shortStatus = item.fixture?.status?.short || "NS";
+            const elapsed = item.fixture?.status?.elapsed;
+            const st = getStatusBadgeInfo(shortStatus, elapsed, iso);
 
-      if (merged.length > 0) {
+            return {
+              idFixture: item.fixture?.id,
+              leagueId: String(item.league.id),
+              leagueName: lg.name,
+              leagueFlag: lg.flag,
+              round: item.league?.round || "",
+              homeTeam: item.teams?.home?.name || "Ev Sahibi",
+              awayTeam: item.teams?.away?.name || "Deplasman",
+              homeBadge: item.teams?.home?.logo || "",
+              awayBadge: item.teams?.away?.logo || "",
+              homeScore: item.goals?.home,
+              awayScore: item.goals?.away,
+              statusKind: st.kind,
+              statusText: st.text,
+              ts: Date.parse(iso) || Date.now(),
+              dateHeading: formatTurkeyDateHeading(iso)
+            };
+          })
+          .sort((a, b) => a.ts - b.ts);
+
+        dayMatches = filteredMapped;
         await fbPut(cacheKey, {
           updatedAt: Date.now(),
-          matches: merged
+          date: selectedDateStr,
+          matches: dayMatches
         });
-        cacheInfo.textContent = `Canlı kaynaklardan güncellendi • Toplam ${merged.length} maç • TSİ`;
-      } else {
-        cacheInfo.textContent = "Şu an maç verisi alınamadı, Yenile butonuna basabilirsin.";
+        cacheInfo.textContent = `API-Football üzerinden güncellendi • ${selectedDateStr} • 8 ligde ${dayMatches.length} maç • TSİ`;
+      } catch (err) {
+        cacheInfo.textContent = `API-Football isteği alınamadı (${err.message}). Kota veya anahtar durumunu kontrol et.`;
       }
 
       loadingBox.classList.add("hidden");
@@ -444,7 +418,7 @@
     async function loadStandings(forceFresh = false) {
       const loadingBox = document.getElementById("loadingBox");
       const cacheInfo = document.getElementById("cacheInfoText");
-      const cacheKey = `futbol_arena_cache/standings_v2`;
+      const cacheKey = `futbol_arena_cache/apif_standings_${CURRENT_SEASON}`;
 
       loadingBox.classList.remove("hidden");
       document.getElementById("standingsContainer").innerHTML = "";
@@ -454,31 +428,57 @@
         if (cached && cached.tables && Object.keys(cached.tables).length > 0 && (Date.now() - (cached.updatedAt || 0) < CACHE_TTL_MS)) {
           standingsByLeague = cached.tables;
           const minsAgo = Math.max(0, Math.round((Date.now() - cached.updatedAt) / 60000));
-          cacheInfo.textContent = `Puan tabloları önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • 2026-2027`;
+          cacheInfo.textContent = `Puan tabloları önbellekten yüklendi (${minsAgo === 0 ? "az önce" : minsAgo + " dk önce"}) • Sezon ${CURRENT_SEASON}`;
           loadingBox.classList.add("hidden");
           renderStandings();
           return;
         }
       }
 
-      const targetLeagues = LEAGUES.filter(l => l.id !== "ALL");
-      const tableEntries = await Promise.all(
-        targetLeagues.map(async lg => [lg.id, await fetchLeagueStandings(lg)])
-      );
-      standingsByLeague = Object.fromEntries(tableEntries);
+      try {
+        const targetLeagues = LEAGUES.filter(l => l.id !== "ALL");
+        const nextTables = {};
 
-      await fbPut(cacheKey, {
-        updatedAt: Date.now(),
-        tables: standingsByLeague
-      });
-      cacheInfo.textContent = `Puan tabloları canlı kaynaktan güncellendi • 2026-2027`;
+        for (const lg of targetLeagues) {
+          const data = await apiFootballGet(`standings?league=${lg.id}&season=${CURRENT_SEASON}`);
+          const rawStandings = data.response?.[0]?.league?.standings?.[0] || [];
+          nextTables[lg.id] = rawStandings.map((r, idx) => ({
+            rank: Number(r.rank || idx + 1),
+            team: r.team?.name || "Takım",
+            badge: r.team?.logo || "",
+            played: Number(r.all?.played || 0),
+            win: Number(r.all?.win || 0),
+            draw: Number(r.all?.draw || 0),
+            loss: Number(r.all?.lose || 0),
+            goalsFor: Number(r.all?.goals?.for || 0),
+            goalsAgainst: Number(r.all?.goals?.against || 0),
+            goalDiff: Number(r.goalsDiff ?? 0),
+            points: Number(r.points || 0),
+            form: r.form || ""
+          }));
+        }
+
+        standingsByLeague = nextTables;
+        await fbPut(cacheKey, {
+          updatedAt: Date.now(),
+          season: CURRENT_SEASON,
+          tables: standingsByLeague
+        });
+        cacheInfo.textContent = `Puan tabloları API-Football üzerinden güncellendi • Sezon ${CURRENT_SEASON}`;
+      } catch (err) {
+        cacheInfo.textContent = `Puan tablosu alınamadı (${err.message}).`;
+      }
+
       loadingBox.classList.add("hidden");
       renderStandings();
     }
 
     function forceRefreshAll() {
-      loadFixtures(true);
-      loadStandings(true);
+      if (subPanel === "standings") {
+        loadStandings(true);
+      } else {
+        loadDateFixtures(true);
+      }
     }
 
     function renderCurrentPanel() {
@@ -497,7 +497,7 @@
       const container = document.getElementById("fixturesContainer");
       const query = document.getElementById("teamSearchInput").value.trim().toLowerCase();
 
-      const filtered = allMatches.filter(m => {
+      const filtered = dayMatches.filter(m => {
         if (selectedLeague !== "ALL" && m.leagueId !== selectedLeague) return false;
         if (
           query &&
@@ -514,56 +514,65 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm">
-            Seçili filtre veya arama kriterine uygun maç bulunamadı.
+            <strong>${selectedDateStr}</strong> tarihi ve seçili lig için maç bulunamadı. Üstten ◀ / ▶ ile başka gün seçebilir veya takım arayabilirsin.
           </div>
         `;
         return;
       }
 
-      const groups = new Map();
-      for (const m of filtered) {
-        if (!groups.has(m.dayKey)) {
-          groups.set(m.dayKey, { label: m.dateLabel, items: [] });
-        }
-        groups.get(m.dayKey).items.push(m);
-      }
-
-      let html = `<div class="text-xs text-slate-400 px-1">Gösterilen maç sayısı: <strong class="text-emerald-300">${filtered.length}</strong></div>`;
-      for (const [, grp] of groups) {
-        html += `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between px-1">
-              <h3 class="sport-font text-sm md:text-base font-bold text-emerald-300 uppercase tracking-wider">📆 ${grp.label}</h3>
-              <span class="text-[11px] text-slate-400 font-semibold">${grp.items.length} Maç</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${grp.items.map(renderMatchCard).join("")}
-            </div>
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="sport-font text-sm md:text-base font-bold text-emerald-300 uppercase tracking-wider">📆 ${filtered[0].dateHeading} (${selectedDateStr})</h3>
+            <span class="text-[11px] text-slate-400 font-semibold">${filtered.length} Maç</span>
           </div>
-        `;
-      }
-      container.innerHTML = html;
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${filtered.map(renderMatchCard).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function renderMatchCard(m) {
-      const hasScore = m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== "";
-      const centerBadge = hasScore
-        ? `<div class="px-3 py-1 rounded-xl bg-emerald-400/15 border border-emerald-400/40 sport-font text-base font-bold text-emerald-300 tracking-wider">${m.homeScore} - ${m.awayScore}</div>`
-        : `<div class="px-3 py-1 rounded-xl bg-slate-950 border border-white/10 sport-font text-sm font-bold text-sky-300">${m.timeLabel}</div>`;
+      const hasScore = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
+      let centerBox = "";
+
+      if (m.statusKind === "live") {
+        centerBox = `
+          <div class="flex flex-col items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[10px] font-extrabold animate-pulse">${m.statusText}</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-950 border border-rose-400/30 sport-font text-base font-bold text-white">${m.homeScore ?? 0} - ${m.awayScore ?? 0}</span>
+          </div>
+        `;
+      } else if (m.statusKind === "finished" && hasScore) {
+        centerBox = `
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-[10px] font-bold text-emerald-400">MS</span>
+            <span class="px-3 py-1 rounded-xl bg-emerald-400/15 border border-emerald-400/40 sport-font text-base font-bold text-emerald-300">${m.homeScore} - ${m.awayScore}</span>
+          </div>
+        `;
+      } else {
+        centerBox = `
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-[10px] font-semibold text-slate-400">TSİ</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-950 border border-white/10 sport-font text-sm font-bold text-sky-300">${m.statusText}</span>
+          </div>
+        `;
+      }
 
       const homeLogo = m.homeBadge
-        ? `<img src="${m.homeBadge}/tiny" alt="" class="w-7 h-7 object-contain shrink-0" onerror="this.style.display='none'">`
+        ? `<img src="${m.homeBadge}" alt="" class="w-7 h-7 object-contain shrink-0" onerror="this.style.display='none'">`
         : `<span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>`;
 
       const awayLogo = m.awayBadge
-        ? `<img src="${m.awayBadge}/tiny" alt="" class="w-7 h-7 object-contain shrink-0" onerror="this.style.display='none'">`
+        ? `<img src="${m.awayBadge}" alt="" class="w-7 h-7 object-contain shrink-0" onerror="this.style.display='none'">`
         : `<span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>`;
 
       return `
         <article class="bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-emerald-400/35 rounded-2xl p-3.5 transition shadow-lg">
           <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5 pb-1.5 border-b border-white/5">
             <span class="font-bold text-slate-300">${m.leagueFlag} ${m.leagueName}</span>
-            <span>${m.round || (hasScore ? "Tamamlandı" : "TSİ")}</span>
+            <span class="truncate max-w-[170px]">${m.round}</span>
           </div>
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
@@ -573,7 +582,7 @@
             </div>
 
             <div class="text-center">
-              ${centerBadge}
+              ${centerBox}
             </div>
 
             <div class="flex items-center justify-start gap-2 text-left min-w-0">
@@ -604,7 +613,7 @@
           <div class="bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden shadow-xl">
             <div class="px-5 py-3.5 bg-slate-950/70 border-b border-white/10 flex items-center justify-between">
               <h3 class="sport-font text-base md:text-lg font-bold text-white">${lg.flag} ${lg.name} Puan Durumu</h3>
-              <span class="text-[11px] text-slate-400 font-semibold">${lg.season}</span>
+              <span class="text-[11px] text-slate-400 font-semibold">Sezon ${CURRENT_SEASON}</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
@@ -626,7 +635,7 @@
                     const rankColor = r.rank <= 4 ? "text-emerald-400 font-extrabold" : (r.rank >= rows.length - 2 ? "text-rose-400" : "text-slate-300");
                     const avText = r.goalDiff > 0 ? `+${r.goalDiff}` : String(r.goalDiff);
                     const logo = r.badge
-                      ? `<img src="${r.badge}/tiny" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
+                      ? `<img src="${r.badge}" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
                       : `<span class="w-5 h-5 rounded-full bg-slate-800 inline-flex items-center justify-center text-[10px] shrink-0">🛡️</span>`;
                     return `
                       <tr class="hover:bg-white/[0.03] transition">
@@ -665,9 +674,9 @@
       container.innerHTML = html;
     }
 
+    document.getElementById("fixtureDateInput").value = selectedDateStr;
     buildLeaguePills();
-    loadFixtures(false);
-    loadStandings(false);
+    loadDateFixtures(false);
   </script>
 </body>
 </html>
